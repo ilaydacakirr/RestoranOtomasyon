@@ -9,6 +9,7 @@ namespace RestoranOtomasyon
                 Veri.OrnekVeriYukle();
                 KartlariOlustur();
                 MasaListesiniGuncelle();
+                BugunkuListeyiGuncelle();
             }
         }
 
@@ -34,14 +35,14 @@ namespace RestoranOtomasyon
                 Label lblKisi = EtiketOlustur(masa.Kapasite + " kişi", 10, FontStyle.Regular, 45, yazi);
                 Label lblDurum = EtiketOlustur(masa.Durum, 10, FontStyle.Bold, 72, yazi);
 
-                lblAd.Tag = masa;          // YENİ
-                lblKisi.Tag = masa;        // YENİ
-                lblDurum.Tag = masa;       // YENİ
+                lblAd.Tag = masa;
+                lblKisi.Tag = masa;
+                lblDurum.Tag = masa;
 
-                kart.Click += Kart_Click;      // YENİ
-                lblAd.Click += Kart_Click;     // YENİ
-                lblKisi.Click += Kart_Click;   // YENİ
-                lblDurum.Click += Kart_Click;  // YENİ
+                kart.Click += Kart_Click;
+                lblAd.Click += Kart_Click;
+                lblKisi.Click += Kart_Click;
+                lblDurum.Click += Kart_Click;
 
                 kart.Controls.Add(lblAd);
                 kart.Controls.Add(lblKisi);
@@ -91,7 +92,7 @@ namespace RestoranOtomasyon
             if (durum == Masa.Dolu) return Color.FromArgb(255, 179, 179);
             if (durum == Masa.Rezerve) return Color.FromArgb(255, 214, 165);
             if (durum == Masa.HesapBekliyor) return Color.FromArgb(175, 210, 255);
-            return Color.FromArgb(178, 235, 200);   // Boş
+            return Color.FromArgb(178, 235, 200);
         }
 
         private Color YaziRengi(string durum)
@@ -99,7 +100,7 @@ namespace RestoranOtomasyon
             if (durum == Masa.Dolu) return Color.FromArgb(160, 40, 40);
             if (durum == Masa.Rezerve) return Color.FromArgb(175, 90, 20);
             if (durum == Masa.HesapBekliyor) return Color.FromArgb(40, 80, 160);
-            return Color.FromArgb(34, 120, 70);     // Boş
+            return Color.FromArgb(34, 120, 70);
         }
 
         private void MasaListesiniGuncelle()
@@ -160,6 +161,14 @@ namespace RestoranOtomasyon
                 {
                     MessageBox.Show("Telefon 11 haneli olmalıdır.");
                     return;
+                }
+                foreach (char harf in txtTelefon.Text)
+                {
+                    if (char.IsDigit(harf) == false)
+                    {
+                        MessageBox.Show("Telefon sadece rakamlardan oluşmalıdır.");
+                        return;
+                    }
                 }
 
                 if (cmbMasa.SelectedItem == null)
@@ -232,6 +241,36 @@ namespace RestoranOtomasyon
                 BugunkuListeyiGuncelle();
             }
         }
+        private void flpSalon_Paint(object sender, PaintEventArgs e)
+        {
+        }
 
+        private void btnRezervasyonIptal_Click(object sender, EventArgs e)
+        {
+            if (lstBugun.SelectedItem == null)
+            {
+                MessageBox.Show("İptal edilecek rezervasyonu listeden seç.");
+                return;
+            }
+
+            Rezervasyon r = (Rezervasyon)lstBugun.SelectedItem;
+            r.Iptal();
+
+            // Masa bu rezervasyon için ayrılmışsa tekrar boşalt
+            if (r.Masa.Durum == Masa.Rezerve && DateTime.Now >= r.TarihSaat.AddMinutes(-30))
+            {
+                r.Masa.DurumDegistir(Masa.Bos);
+            }
+
+            BugunkuListeyiGuncelle();
+            KartlariOlustur();
+            MessageBox.Show("Rezervasyon iptal edildi.");
+        }
+
+        private void btnAnaMenu_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
     }
 }
+

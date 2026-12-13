@@ -43,6 +43,7 @@
             flpSalon = new FlowLayoutPanel();
             lblSalonBaslik = new Label();
             pnlForm = new Panel();
+            btnRezervasyonIptal = new Button();
             lstBugun = new ListBox();
             lblBugun = new Label();
             btnIptal = new Button();
@@ -63,6 +64,7 @@
             lblAdSoyad = new Label();
             lblFormBaslik = new Label();
             tmrDurum = new System.Windows.Forms.Timer(components);
+            btnAnaMenu = new Button();
             pnlUst.SuspendLayout();
             pnlSalon.SuspendLayout();
             pnlForm.SuspendLayout();
@@ -72,6 +74,7 @@
             // pnlUst
             // 
             pnlUst.BackColor = Color.FromArgb(255, 214, 224);
+            pnlUst.Controls.Add(btnAnaMenu);
             pnlUst.Controls.Add(lblBaslik);
             pnlUst.Dock = DockStyle.Top;
             pnlUst.Location = new Point(0, 0);
@@ -105,7 +108,7 @@
             pnlSalon.Controls.Add(lblSalonBaslik);
             pnlSalon.Location = new Point(20, 90);
             pnlSalon.Name = "pnlSalon";
-            pnlSalon.Size = new Size(610, 500);
+            pnlSalon.Size = new Size(610, 510);
             pnlSalon.TabIndex = 2;
             // 
             // pnlLejantHesap
@@ -200,6 +203,7 @@
             // 
             // pnlForm
             // 
+            pnlForm.Controls.Add(btnRezervasyonIptal);
             pnlForm.Controls.Add(lstBugun);
             pnlForm.Controls.Add(lblBugun);
             pnlForm.Controls.Add(btnIptal);
@@ -221,15 +225,29 @@
             pnlForm.Controls.Add(lblFormBaslik);
             pnlForm.Location = new Point(645, 90);
             pnlForm.Name = "pnlForm";
-            pnlForm.Size = new Size(330, 500);
+            pnlForm.Size = new Size(330, 510);
             pnlForm.TabIndex = 0;
+            // 
+            // btnRezervasyonIptal
+            // 
+            btnRezervasyonIptal.BackColor = Color.FromArgb(255, 179, 179);
+            btnRezervasyonIptal.Cursor = Cursors.Hand;
+            btnRezervasyonIptal.FlatAppearance.BorderSize = 0;
+            btnRezervasyonIptal.FlatStyle = FlatStyle.Flat;
+            btnRezervasyonIptal.Location = new Point(15, 480);
+            btnRezervasyonIptal.Name = "btnRezervasyonIptal";
+            btnRezervasyonIptal.Size = new Size(300, 26);
+            btnRezervasyonIptal.TabIndex = 19;
+            btnRezervasyonIptal.Text = "Seçili Rezervasyonu İptal Et";
+            btnRezervasyonIptal.UseVisualStyleBackColor = false;
+            btnRezervasyonIptal.Click += btnRezervasyonIptal_Click;
             // 
             // lstBugun
             // 
             lstBugun.FormattingEnabled = true;
             lstBugun.Location = new Point(15, 416);
             lstBugun.Name = "lstBugun";
-            lstBugun.Size = new Size(300, 64);
+            lstBugun.Size = new Size(300, 44);
             lstBugun.TabIndex = 18;
             // 
             // lblBugun
@@ -427,15 +445,32 @@
             tmrDurum.Interval = 5000;
             tmrDurum.Tick += tmrDurum_Tick;
             // 
+            // btnAnaMenu
+            // 
+            btnAnaMenu.BackColor = Color.FromArgb(255, 250, 245);
+            btnAnaMenu.Cursor = Cursors.Hand;
+            btnAnaMenu.FlatAppearance.BorderSize = 0;
+            btnAnaMenu.FlatStyle = FlatStyle.Flat;
+            btnAnaMenu.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 162);
+            btnAnaMenu.ForeColor = Color.FromArgb(90, 60, 80);
+            btnAnaMenu.Location = new Point(860, 14);
+            btnAnaMenu.Name = "btnAnaMenu";
+            btnAnaMenu.Size = new Size(110, 32);
+            btnAnaMenu.TabIndex = 1;
+            btnAnaMenu.Text = "Ana Menü";
+            btnAnaMenu.UseVisualStyleBackColor = false;
+            btnAnaMenu.Click += btnAnaMenu_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(255, 250, 245);
-            ClientSize = new Size(982, 593);
+            ClientSize = new Size(982, 620);
             Controls.Add(pnlForm);
             Controls.Add(pnlSalon);
             Controls.Add(pnlUst);
+            ForeColor = Color.FromArgb(160, 40, 40);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
             Name = "Form1";
@@ -490,5 +525,7 @@
         private Label lblBugun;
         private ListBox lstBugun;
         private System.Windows.Forms.Timer tmrDurum;
+        private Button btnRezervasyonIptal;
+        private Button btnAnaMenu;
     }
 }

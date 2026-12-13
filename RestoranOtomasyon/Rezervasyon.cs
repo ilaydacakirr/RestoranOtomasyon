@@ -52,7 +52,7 @@ namespace RestoranOtomasyon
             get { return iptalEdildi; }
         }
 
-        // Rezervasyonun bittiği zaman 
+       
         public DateTime Bitis
         {
             get { return tarihSaat.AddMinutes(SureDakika); }
@@ -79,13 +79,13 @@ namespace RestoranOtomasyon
                 return false;
             }
 
-            // Masalar farklı 
+        
             if (this.masa.No != diger.masa.No)
             {
                 return false;
             }
 
-            // Aynı masada iki zaman kesişiyor mu?
+            
             return this.tarihSaat < diger.Bitis && diger.TarihSaat < this.Bitis;
         }
 
