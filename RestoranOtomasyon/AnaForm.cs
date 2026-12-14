@@ -43,5 +43,14 @@ namespace RestoranOtomasyon
             panel.ShowDialog();
             this.Show();
         }
+
+        private void btnPanel4_Click(object sender, EventArgs e)
+        {
+            MutfakForm panel = new MutfakForm();
+            this.Hide();
+            panel.ShowDialog();
+            this.Show();
+
+        }
     }
 }

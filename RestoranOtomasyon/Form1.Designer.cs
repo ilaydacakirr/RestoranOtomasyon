@@ -30,6 +30,7 @@
         {
             components = new System.ComponentModel.Container();
             pnlUst = new Panel();
+            btnAnaMenu = new Button();
             lblBaslik = new Label();
             pnlSalon = new Panel();
             pnlLejantHesap = new Panel();
@@ -64,7 +65,6 @@
             lblAdSoyad = new Label();
             lblFormBaslik = new Label();
             tmrDurum = new System.Windows.Forms.Timer(components);
-            btnAnaMenu = new Button();
             pnlUst.SuspendLayout();
             pnlSalon.SuspendLayout();
             pnlForm.SuspendLayout();
@@ -81,6 +81,22 @@
             pnlUst.Name = "pnlUst";
             pnlUst.Size = new Size(982, 70);
             pnlUst.TabIndex = 0;
+            // 
+            // btnAnaMenu
+            // 
+            btnAnaMenu.BackColor = Color.FromArgb(255, 250, 245);
+            btnAnaMenu.Cursor = Cursors.Hand;
+            btnAnaMenu.FlatAppearance.BorderSize = 0;
+            btnAnaMenu.FlatStyle = FlatStyle.Flat;
+            btnAnaMenu.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 162);
+            btnAnaMenu.ForeColor = Color.FromArgb(90, 60, 80);
+            btnAnaMenu.Location = new Point(860, 14);
+            btnAnaMenu.Name = "btnAnaMenu";
+            btnAnaMenu.Size = new Size(110, 32);
+            btnAnaMenu.TabIndex = 1;
+            btnAnaMenu.Text = "Ana Menü";
+            btnAnaMenu.UseVisualStyleBackColor = false;
+            btnAnaMenu.Click += btnAnaMenu_Click;
             // 
             // lblBaslik
             // 
@@ -444,22 +460,6 @@
             tmrDurum.Enabled = true;
             tmrDurum.Interval = 5000;
             tmrDurum.Tick += tmrDurum_Tick;
-            // 
-            // btnAnaMenu
-            // 
-            btnAnaMenu.BackColor = Color.FromArgb(255, 250, 245);
-            btnAnaMenu.Cursor = Cursors.Hand;
-            btnAnaMenu.FlatAppearance.BorderSize = 0;
-            btnAnaMenu.FlatStyle = FlatStyle.Flat;
-            btnAnaMenu.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 162);
-            btnAnaMenu.ForeColor = Color.FromArgb(90, 60, 80);
-            btnAnaMenu.Location = new Point(860, 14);
-            btnAnaMenu.Name = "btnAnaMenu";
-            btnAnaMenu.Size = new Size(110, 32);
-            btnAnaMenu.TabIndex = 1;
-            btnAnaMenu.Text = "Ana Menü";
-            btnAnaMenu.UseVisualStyleBackColor = false;
-            btnAnaMenu.Click += btnAnaMenu_Click;
             // 
             // Form1
             // 
