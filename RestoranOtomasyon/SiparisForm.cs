@@ -34,7 +34,7 @@ namespace RestoranOtomasyon
             btnKalemCikar.Click += btnKalemCikar_Click;
             btnSiparisKaydet.Click += btnSiparisKaydet_Click;
             btnMutfak.Click += btnMutfak_Click;
-            btnBol.Click += btnBol_Click;
+            
             btnAnaMenu.Click += btnAnaMenu_Click;
             this.FormClosing += SiparisForm_FormClosing;
 
@@ -459,18 +459,7 @@ namespace RestoranOtomasyon
             }
         }
 
-        private void btnBol_Click(object sender, EventArgs e)
-        {
-            if (SiparisHazirMi() == false)
-            {
-                return;
-            }
-
-            // Panel 5 hazır olunca:
-            // BolmeForm form = new BolmeForm(siparis);
-            // form.ShowDialog();
-            MessageBox.Show("Hesap bölme ekranı Panel 5'te açılacak.");
-        }
+       
 
         private void btnAnaMenu_Click(object sender, EventArgs e)
         {
@@ -490,6 +479,22 @@ namespace RestoranOtomasyon
                     e.Cancel = true;
                 }
             }
+        }
+
+        private void btnBol_Click_1(object sender, EventArgs e)
+        {
+            Masa masa = (Masa)cmbMasa.SelectedItem;
+
+            if (masa == null || Veri.AcikSiparisBul(masa) == null)
+            {
+                MessageBox.Show("Önce masa seçip siparişi mutfağa gönder.");
+                return;
+            }
+
+            HesapForm panel = new HesapForm();
+            panel.MasaSec(masa);
+            panel.ShowDialog();
+            this.Close();
         }
     }
 }

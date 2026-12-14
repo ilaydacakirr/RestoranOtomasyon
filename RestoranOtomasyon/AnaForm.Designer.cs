@@ -34,6 +34,7 @@
             btnPanel2 = new Button();
             btnPanel3 = new Button();
             btnPanel4 = new Button();
+            btnPanel5 = new Button();
             pnlUst.SuspendLayout();
             SuspendLayout();
             // 
@@ -122,12 +123,29 @@
             btnPanel4.UseVisualStyleBackColor = false;
             btnPanel4.Click += btnPanel4_Click;
             // 
+            // btnPanel5
+            // 
+            btnPanel5.BackColor = Color.FromArgb(205, 169, 200);
+            btnPanel5.Cursor = Cursors.Hand;
+            btnPanel5.FlatAppearance.BorderSize = 0;
+            btnPanel5.FlatStyle = FlatStyle.Flat;
+            btnPanel5.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            btnPanel5.ForeColor = Color.FromArgb(110, 85, 107);
+            btnPanel5.Location = new Point(510, 156);
+            btnPanel5.Name = "btnPanel5";
+            btnPanel5.Size = new Size(220, 120);
+            btnPanel5.TabIndex = 5;
+            btnPanel5.Text = "Mutfak Ekranı";
+            btnPanel5.UseVisualStyleBackColor = false;
+            btnPanel5.Click += btnPanel5_Click;
+            // 
             // AnaForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(255, 250, 245);
             ClientSize = new Size(742, 393);
+            Controls.Add(btnPanel5);
             Controls.Add(btnPanel4);
             Controls.Add(btnPanel3);
             Controls.Add(btnPanel2);
@@ -152,5 +170,6 @@
         private Button btnPanel2;
         private Button btnPanel3;
         private Button btnPanel4;
+        private Button btnPanel5;
     }
 }

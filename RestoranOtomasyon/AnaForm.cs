@@ -52,5 +52,13 @@ namespace RestoranOtomasyon
             this.Show();
 
         }
+
+        private void btnPanel5_Click(object sender, EventArgs e)
+        {
+            HesapForm panel = new HesapForm();
+            this.Hide();
+            panel.ShowDialog();
+            this.Show();
+        }
     }
 }

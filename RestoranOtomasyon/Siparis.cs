@@ -14,7 +14,9 @@ namespace RestoranOtomasyon
         private string alerjenFiltresi;
         private bool kapali;
         private List<SiparisKalem> kalemler = new List<SiparisKalem>();
+        private List<KisiHesap> hesaplar = new List<KisiHesap>();
 
+        public List<KisiHesap> Hesaplar { get { return hesaplar; } }
         public int Id
         {
             get { return id; }

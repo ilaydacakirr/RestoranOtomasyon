@@ -119,4 +119,17 @@ public class SiparisKalem
 
         return metin;
     }
+
+
+
+         private int kisiNo;   // 0: henüz atanmadı
+
+    public int KisiNo { get { return kisiNo; } }
+
+    public void KisiAta(int no)
+    {
+        kisiNo = no;
+    }
+
+
 }

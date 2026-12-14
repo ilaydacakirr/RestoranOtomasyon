@@ -49,6 +49,7 @@
             btnKatAna = new Button();
             btnKatCorba = new Button();
             pnlAdisyon = new Panel();
+            btnNotEkle = new Button();
             btnSiparisKaydet = new Button();
             btnMutfak = new Button();
             btnBol = new Button();
@@ -59,7 +60,6 @@
             lblNotEt = new Label();
             lstAdisyon = new ListBox();
             lblAdisyonBaslik = new Label();
-            btnNotEkle = new Button();
             pnlUst.SuspendLayout();
             pnlBilgi.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)nudKisi).BeginInit();
@@ -327,6 +327,21 @@
             pnlAdisyon.Size = new Size(379, 485);
             pnlAdisyon.TabIndex = 3;
             // 
+            // btnNotEkle
+            // 
+            btnNotEkle.BackColor = Color.DarkOrange;
+            btnNotEkle.Cursor = Cursors.Hand;
+            btnNotEkle.FlatAppearance.BorderSize = 0;
+            btnNotEkle.FlatStyle = FlatStyle.Flat;
+            btnNotEkle.Font = new Font("Segoe UI", 6F, FontStyle.Bold);
+            btnNotEkle.ForeColor = Color.Black;
+            btnNotEkle.Location = new Point(251, 306);
+            btnNotEkle.Name = "btnNotEkle";
+            btnNotEkle.Size = new Size(109, 30);
+            btnNotEkle.TabIndex = 10;
+            btnNotEkle.Text = "Notu Ekle";
+            btnNotEkle.UseVisualStyleBackColor = false;
+            // 
             // btnSiparisKaydet
             // 
             btnSiparisKaydet.BackColor = Color.FromArgb(140, 220, 205);
@@ -371,6 +386,7 @@
             btnBol.TabIndex = 7;
             btnBol.Text = "Bölerek Öde";
             btnBol.UseVisualStyleBackColor = false;
+            btnBol.Click += btnBol_Click_1;
             // 
             // btnKalemCikar
             // 
@@ -451,21 +467,6 @@
             lblAdisyonBaslik.Size = new Size(81, 25);
             lblAdisyonBaslik.TabIndex = 0;
             lblAdisyonBaslik.Text = "Adisyon";
-            // 
-            // btnNotEkle
-            // 
-            btnNotEkle.BackColor = Color.DarkOrange;
-            btnNotEkle.Cursor = Cursors.Hand;
-            btnNotEkle.FlatAppearance.BorderSize = 0;
-            btnNotEkle.FlatStyle = FlatStyle.Flat;
-            btnNotEkle.Font = new Font("Segoe UI", 6F, FontStyle.Bold);
-            btnNotEkle.ForeColor = Color.Black;
-            btnNotEkle.Location = new Point(251, 306);
-            btnNotEkle.Name = "btnNotEkle";
-            btnNotEkle.Size = new Size(109, 30);
-            btnNotEkle.TabIndex = 10;
-            btnNotEkle.Text = "Notu Ekle";
-            btnNotEkle.UseVisualStyleBackColor = false;
             // 
             // SiparisForm
             // 
