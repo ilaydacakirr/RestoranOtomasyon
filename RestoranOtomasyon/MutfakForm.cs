@@ -21,7 +21,6 @@ namespace RestoranOtomasyon
                 cmbIstasyon.SelectedIndex = 0;
             }
 
-            // Olayları kodla bağlıyoruz (tasarımda çift tıklamıyoruz)
             cmbIstasyon.SelectedIndexChanged += cmbIstasyon_SelectedIndexChanged;
             tmrYenile.Tick += tmrYenile_Tick;
             btnAnaMenu.Click += btnAnaMenu_Click;
@@ -34,10 +33,8 @@ namespace RestoranOtomasyon
             KartlariYenile();
         }
 
-        // Her saniye yeni siparişlere ve geçen süreye bakar
         private void tmrYenile_Tick(object sender, EventArgs e)
         {
-            // Fare tuşu basılıyken yenileme yapma, tıklama kaybolmasın
             if (Control.MouseButtons != MouseButtons.None)
             {
                 return;
@@ -51,8 +48,6 @@ namespace RestoranOtomasyon
             this.Close();
         }
 
-        // ===== Sütunları doldurma =====
-
         private void KartlariYenile()
         {
             int yeniSayi = SutunuDoldur(flpYeni, SiparisKalem.Yeni);
@@ -64,12 +59,10 @@ namespace RestoranOtomasyon
             lblHazirBaslik.Text = "HAZIR (" + hazirSayi + ")";
         }
 
-        // Verilen durumdaki kalemleri siparişe göre kart yapıp sütuna dizer
         private int SutunuDoldur(FlowLayoutPanel sutun, string durum)
         {
             sutun.SuspendLayout();
 
-            // Eski kartları temizle
             while (sutun.Controls.Count > 0)
             {
                 sutun.Controls[0].Dispose();
@@ -108,14 +101,11 @@ namespace RestoranOtomasyon
             return kartSayisi;
         }
 
-        // ===== Kart =====
-
         private Panel KartOlustur(Siparis siparis, List<SiparisKalem> kalemler, string durum)
         {
             Color koyu = Color.FromArgb(90, 60, 80);
             Color kirmizi = Color.FromArgb(130, 20, 20);
 
-            // Karttaki en eski gönderim zamanı
             DateTime ilkZaman = kalemler[0].GonderimZamani;
 
             foreach (SiparisKalem k in kalemler)
@@ -129,7 +119,6 @@ namespace RestoranOtomasyon
             int saniye = (int)(DateTime.Now - ilkZaman).TotalSeconds;
             string sure = (saniye / 60).ToString("00") + ":" + (saniye % 60).ToString("00");
 
-            // Hedef süre: karttaki yemeklerin en uzun hazırlama süresi
             int hedefDk = 0;
 
             foreach (SiparisKalem k in kalemler)
@@ -147,7 +136,7 @@ namespace RestoranOtomasyon
 
             if (hedefDk == 0)
             {
-                hedefDk = 3;   // sadece içecek varsa
+                hedefDk = 3;
             }
 
             bool gecikme = (durum != SiparisKalem.Hazir) && (saniye > hedefDk * 60);
@@ -167,7 +156,6 @@ namespace RestoranOtomasyon
 
             int y = 8;
 
-            // Üst satır: masa, adisyon no ve geçen süre
             kart.Controls.Add(EtiketOlustur(siparis.Masa + " · #" + siparis.Id, 10, y, 170, true, koyu));
 
             Label sureEtiketi = EtiketOlustur(sure, 190, y, 85, true, koyu);
@@ -176,7 +164,6 @@ namespace RestoranOtomasyon
 
             y = y + 28;
 
-            // Kalemler
             foreach (SiparisKalem k in kalemler)
             {
                 string satir = k.Adet + "x " + k.Urun.Ad;
@@ -190,7 +177,6 @@ namespace RestoranOtomasyon
                 y = y + 22;
             }
 
-            // Alerjen uyarısı (garsonun seçtiği filtre varsa)
             string filtre = siparis.AlerjenFiltresi;
 
             if (filtre != "")
@@ -212,14 +198,12 @@ namespace RestoranOtomasyon
                 }
             }
 
-            // Gecikme uyarısı
             if (gecikme)
             {
                 kart.Controls.Add(EtiketOlustur("Gecikme: hedef " + hedefDk + " dk", 10, y, 265, true, kirmizi));
                 y = y + 22;
             }
 
-            // Durumu ilerleten buton
             Button dugme = new Button();
             dugme.Location = new Point(10, y + 4);
             dugme.Size = new Size(265, 32);
@@ -255,7 +239,6 @@ namespace RestoranOtomasyon
             return kart;
         }
 
-        // Karttaki bütün kalemleri bir sonraki duruma geçirir
         private void DurumButonu_Click(object sender, EventArgs e)
         {
             Button dugme = (Button)sender;
@@ -268,8 +251,6 @@ namespace RestoranOtomasyon
 
             KartlariYenile();
         }
-
-        // ===== Yardımcı metotlar =====
 
         private Label EtiketOlustur(string metin, int x, int y, int genislik, bool kalin, Color renk)
         {
@@ -292,7 +273,6 @@ namespace RestoranOtomasyon
             return etiket;
         }
 
-        // Seçili istasyona ait ürün mü?
         private bool IstasyonUygunMu(MenuOgesi urun, string istasyon)
         {
             if (istasyon == "Tümü" || istasyon == "")
@@ -303,7 +283,6 @@ namespace RestoranOtomasyon
             return IstasyonAdi(urun) == istasyon;
         }
 
-        // Yemekte kendi istasyonu, içecekte soğuksa Soğuk, değilse Bar
         private string IstasyonAdi(MenuOgesi urun)
         {
             if (urun is Yemek)

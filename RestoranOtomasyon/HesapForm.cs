@@ -23,14 +23,12 @@ namespace RestoranOtomasyon
             nudKisi.ValueChanged += Secim_Degisti;
             btnAta.Click += btnAta_Click;
             btnHesapla.Click += btnHesapla_Click;
-            btnOde.Click += btnOde_Click;
             btnAnaMenu.Click += btnAnaMenu_Click;
 
             KisileriDoldur();
             MasalariDoldur();
         }
 
-        // Panel 3'ten gelen masayı seçer
         public void MasaSec(Masa masa)
         {
             cmbMasa.SelectedItem = masa;
@@ -88,7 +86,6 @@ namespace RestoranOtomasyon
         {
             KisileriDoldur();
 
-            // Ödeme başlamadıysa eski hesap silinir
             if (siparis != null && OdemeBasladiMi() == false)
             {
                 siparis.Hesaplar.Clear();
@@ -123,7 +120,6 @@ namespace RestoranOtomasyon
             return false;
         }
 
-        // Hesap bölündükten sonra yeni ürün eklendiyse
         private void EkSiparisKontrol()
         {
             if (siparis == null || siparis.Hesaplar.Count == 0 || BekleyenUrunVarMi())
@@ -269,7 +265,12 @@ namespace RestoranOtomasyon
             }
         }
 
-        private void btnOde_Click(object sender, EventArgs e)
+        private void btnAnaMenu_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void btnOde_Click_1(object sender, EventArgs e)
         {
             if (BekleyenUrunVarMi())
             {
@@ -291,6 +292,18 @@ namespace RestoranOtomasyon
                 return;
             }
 
+
+            try
+            {
+                string tip = rbNakit.Checked ? "Nakit" : "Kart";
+                Veritabani.OdemeKaydet(siparis.Id, siparis.Masa.No, kisi.Pay / 100m, tip);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Ödeme kaydedilemedi: " + ex.Message);
+                return;
+            }
+
             if (rbNakit.Checked)
             {
                 kisi.Ode(new NakitOdeme(kisi.Pay));
@@ -309,18 +322,10 @@ namespace RestoranOtomasyon
                 }
             }
 
-            // Herkes ödedi
             siparis.Kapat();
             siparis.Masa.DurumDegistir(Masa.Bos);
             MessageBox.Show("Hesap kapandı. " + siparis.Masa + " boşaldı.");
             MasalariDoldur();
         }
-
-        private void btnAnaMenu_Click(object sender, EventArgs e)
-        {
-            this.Close();
-        }
-
-        
     }
 }

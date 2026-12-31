@@ -32,13 +32,11 @@ namespace RestoranOtomasyon
             }
         }
 
-   
         public bool AlerjenVarMi(Alerjen a)
         {
             return alerjenler.Contains(a);
         }
 
-     
         public string AlerjenMetni()
         {
             if (alerjenler.Count == 0)
@@ -54,11 +52,13 @@ namespace RestoranOtomasyon
                 {
                     metin = metin + ", ";
                 }
+
                 metin = metin + a.Ad;
             }
 
             return metin;
         }
+
         public static string ListeAlerjenMetni(List<Icerik> liste)
         {
             List<Alerjen> bulunanlar = new List<Alerjen>();
@@ -87,16 +87,18 @@ namespace RestoranOtomasyon
                 {
                     metin = metin + ", ";
                 }
+
                 metin = metin + a.Ad;
             }
 
             return metin;
         }
-        // İçeriğin alerjenlerini sıfırlar (düzeltme yapılırken kullanılır)
+
         public void AlerjenleriTemizle()
         {
             alerjenler.Clear();
         }
+
         public override string ToString()
         {
             return ad;

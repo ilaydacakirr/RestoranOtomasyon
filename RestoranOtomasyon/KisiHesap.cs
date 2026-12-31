@@ -4,7 +4,6 @@ using System.Text;
 
 namespace RestoranOtomasyon
 {
-    // Para hesabı kuruş (tam sayı) olarak yapılır
     public static class Para
     {
         public static long KurusaCevir(decimal tutar)

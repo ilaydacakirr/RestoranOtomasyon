@@ -21,7 +21,7 @@ namespace RestoranOtomasyon
             {
                 kisiler[i].PayEkle(pay);
 
-                // Artan kuruşlar ilk kişilere dağıtılır
+               
                 if (i < artan)
                 {
                     kisiler[i].PayEkle(1);

@@ -2,8 +2,7 @@
 
 public class SiparisKalem
 {
-    // Kalem durumları (enum yerine sabit)
-    public const string Bekliyor = "Bekliyor";          // adisyonda, mutfağa gönderilmedi
+    public const string Bekliyor = "Bekliyor";
     public const string Yeni = "Yeni";
     public const string Hazirlaniyor = "Hazırlanıyor";
     public const string Hazir = "Hazır";
@@ -14,6 +13,7 @@ public class SiparisKalem
     private string durum;
     private string notMetni;
     private DateTime gonderimZamani;
+    private int kisiNo;
 
     public MenuOgesi Urun
     {
@@ -38,6 +38,11 @@ public class SiparisKalem
     public DateTime GonderimZamani
     {
         get { return gonderimZamani; }
+    }
+
+    public int KisiNo
+    {
+        get { return kisiNo; }
     }
 
     public SiparisKalem(MenuOgesi urun)
@@ -78,14 +83,17 @@ public class SiparisKalem
         notMetni = metin;
     }
 
-    // Garson "Mutfağa Gönder" deyince çağrılır
+    public void KisiAta(int no)
+    {
+        kisiNo = no;
+    }
+
     public void MutfagaGonder()
     {
         durum = Yeni;
         gonderimZamani = DateTime.Now;
     }
-
-    // Mutfak ekranı için: Yeni, Hazırlanıyor, Hazır, Servis edildi
+    
     public void DurumIlerlet()
     {
         if (durum == Yeni)
@@ -102,7 +110,6 @@ public class SiparisKalem
         }
     }
 
-    // Adisyon listesinde görünen satır
     public override string ToString()
     {
         string metin = adet + "x " + urun.Ad + "  " + Tutar().ToString("N2") + " TL";
@@ -119,17 +126,4 @@ public class SiparisKalem
 
         return metin;
     }
-
-
-
-         private int kisiNo;   // 0: henüz atanmadı
-
-    public int KisiNo { get { return kisiNo; } }
-
-    public void KisiAta(int no)
-    {
-        kisiNo = no;
-    }
-
-
 }

@@ -17,9 +17,8 @@ namespace RestoranOtomasyon
         {
             InitializeComponent();
             Veri.OrnekVeriYukle();
-            Veri.MenuVerisiYukle();
+         
 
-            // Olayları kodla bağlıyoruz
             btnKatCorba.Click += btnKatCorba_Click;
             btnKatAna.Click += btnKatAna_Click;
             btnKatSalata.Click += btnKatSalata_Click;
@@ -34,7 +33,7 @@ namespace RestoranOtomasyon
             btnKalemCikar.Click += btnKalemCikar_Click;
             btnSiparisKaydet.Click += btnSiparisKaydet_Click;
             btnMutfak.Click += btnMutfak_Click;
-            
+
             btnAnaMenu.Click += btnAnaMenu_Click;
             this.FormClosing += SiparisForm_FormClosing;
 
@@ -48,13 +47,10 @@ namespace RestoranOtomasyon
             UrunleriListele();
         }
 
-        // Salon planından belirli bir masayla açmak için (isteğe bağlı)
         public SiparisForm(Masa masa) : this()
         {
             cmbMasa.SelectedItem = masa;
         }
-
-        // ===== Listeleri doldurma =====
 
         private void MasalariDoldur()
         {
@@ -81,7 +77,6 @@ namespace RestoranOtomasyon
             cmbFiltre.SelectedIndex = 0;
         }
 
-        // Seçili alerjen filtresi, yoksa boş metin
         private string FiltreAdi()
         {
             if (cmbFiltre.SelectedItem == null || cmbFiltre.Text == FiltreYok)
@@ -91,8 +86,6 @@ namespace RestoranOtomasyon
 
             return cmbFiltre.Text;
         }
-
-        // ===== Menü kartları =====
 
         private void UrunleriListele()
         {
@@ -123,7 +116,6 @@ namespace RestoranOtomasyon
                 kart.Text = m.Ad + "\n" + m.Fiyat.ToString("N2") + " TL\n" + alerjenYazi;
                 kart.Tag = m;
 
-                // Filtredeki alerjeni içeren ürün kırmızımsı görünür
                 if (filtre != "" && m.AlerjenVarMi(filtre))
                 {
                     kart.BackColor = Color.MistyRose;
@@ -186,8 +178,6 @@ namespace RestoranOtomasyon
             AdisyonuYenile();
         }
 
-        // ===== Masa ve filtre seçimi =====
-
         private void cmbMasa_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (cmbMasa.SelectedItem == null)
@@ -210,7 +200,6 @@ namespace RestoranOtomasyon
 
             if (acik != null)
             {
-                // Masanın açık adisyonu var, bilgileri forma yükle
                 siparis = acik;
                 txtGarson.Text = acik.Garson;
                 nudKisi.Value = acik.KisiSayisi;
@@ -239,8 +228,6 @@ namespace RestoranOtomasyon
             UrunleriListele();
             UyariyiGuncelle();
         }
-
-        // ===== Adisyon =====
 
         private void AdisyonuYenile()
         {
@@ -309,7 +296,6 @@ namespace RestoranOtomasyon
             txtNot.Text = kalem.Not;
         }
 
-        // Not kutusundan çıkılınca seçili ürüne not yazılır
         private void btnNotEkle_Click(object sender, EventArgs e)
         {
             if (lstAdisyon.SelectedItem == null)
@@ -352,9 +338,6 @@ namespace RestoranOtomasyon
             }
         }
 
-        // ===== Kaydet / mutfağa gönder / böl =====
-
-        // Ortak kontroller, hepsi geçerse sipariş bilgilerini günceller
         private bool SiparisHazirMi()
         {
             if (siparis == null)
@@ -422,7 +405,6 @@ namespace RestoranOtomasyon
                 return;
             }
 
-            // Alerjen filtresi varsa garson onayı iste
             string filtre = FiltreAdi();
 
             if (filtre != "")
@@ -458,8 +440,6 @@ namespace RestoranOtomasyon
                 MessageBox.Show("Bir hata oluştu: " + ex.Message);
             }
         }
-
-       
 
         private void btnAnaMenu_Click(object sender, EventArgs e)
         {

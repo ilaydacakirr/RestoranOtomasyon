@@ -6,12 +6,10 @@ namespace RestoranOtomasyon
 {
     public abstract class MenuOgesi
     {
-       
         protected string ad;
         protected decimal fiyat;
         protected string kategori;
 
-        
         private List<Icerik> icerikler = new List<Icerik>();
 
         public string Ad
@@ -75,9 +73,8 @@ namespace RestoranOtomasyon
         public string AlerjenMetni()
         {
             return Icerik.ListeAlerjenMetni(icerikler);
-
         }
-        // Ürün bu alerjeni içeriyor mu?
+
         public bool AlerjenVarMi(string alerjenAdi)
         {
             foreach (Alerjen a in AlerjenleriGetir())

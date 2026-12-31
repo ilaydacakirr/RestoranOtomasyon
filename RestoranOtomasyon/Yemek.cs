@@ -4,7 +4,7 @@ using System.Text;
 
 namespace RestoranOtomasyon
 {
-     public class Yemek : MenuOgesi
+    public class Yemek : MenuOgesi
     {
         private int hazirlamaDk;
         private string istasyon;

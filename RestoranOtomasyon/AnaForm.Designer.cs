@@ -135,7 +135,7 @@
             btnPanel5.Name = "btnPanel5";
             btnPanel5.Size = new Size(220, 120);
             btnPanel5.TabIndex = 5;
-            btnPanel5.Text = "Mutfak Ekranı";
+            btnPanel5.Text = "Hesap Alma ";
             btnPanel5.UseVisualStyleBackColor = false;
             btnPanel5.Click += btnPanel5_Click;
             // 

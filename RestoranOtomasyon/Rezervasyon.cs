@@ -6,7 +6,7 @@ namespace RestoranOtomasyon
 {
     public class Rezervasyon
     {
-        
+        public int Id { get; set; }
         public const int SureDakika = 120;
 
         private string adSoyad;
@@ -52,7 +52,6 @@ namespace RestoranOtomasyon
             get { return iptalEdildi; }
         }
 
-       
         public DateTime Bitis
         {
             get { return tarihSaat.AddMinutes(SureDakika); }
@@ -70,22 +69,18 @@ namespace RestoranOtomasyon
             this.iptalEdildi = false;
         }
 
-
         public bool CakismaVarMi(Rezervasyon diger)
         {
-
             if (this.iptalEdildi || diger.iptalEdildi)
             {
                 return false;
             }
 
-        
             if (this.masa.No != diger.masa.No)
             {
                 return false;
             }
 
-            
             return this.tarihSaat < diger.Bitis && diger.TarihSaat < this.Bitis;
         }
 
@@ -100,4 +95,3 @@ namespace RestoranOtomasyon
         }
     }
 }
-    

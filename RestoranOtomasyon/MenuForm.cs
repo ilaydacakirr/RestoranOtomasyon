@@ -17,7 +17,6 @@ namespace RestoranOtomasyon
             InitializeComponent();
             Veri.MenuVerisiYukle();
 
-            // Olayları kodla bağlıyoruz
             lstMenu.SelectedIndexChanged += lstMenu_SelectedIndexChanged;
             btnIcerikEkle.Click += btnIcerikEkle_Click;
             btnIcerikSil.Click += btnIcerikSil_Click;
@@ -30,8 +29,6 @@ namespace RestoranOtomasyon
             IcerikKutusunuDoldur();
             MenuListesiniGuncelle();
         }
-
-        // ===== Listeleri doldurma =====
 
         private void AlerjenListesiniDoldur()
         {
@@ -68,7 +65,6 @@ namespace RestoranOtomasyon
             }
         }
 
-        // Soldaki içerik listesini ve alerjen özetini günceller
         private void IcerikListesiniYenile()
         {
             lstIcerikler.Items.Clear();
@@ -81,7 +77,6 @@ namespace RestoranOtomasyon
             lblOzet.Text = Icerik.ListeAlerjenMetni(yeniIcerikler);
         }
 
-        // Sol taraftaki alanları sıfırlar
         private void FormuTemizle()
         {
             txtUrunAdi.Clear();
@@ -93,8 +88,6 @@ namespace RestoranOtomasyon
             IcerikListesiniYenile();
             lstMenu.SelectedIndex = -1;
         }
-
-        // ===== Menüden ürün seçilince =====
 
         private void lstMenu_SelectedIndexChanged(object sender, EventArgs e)
         {
@@ -109,7 +102,6 @@ namespace RestoranOtomasyon
             cmbKategori.Text = secili.Kategori;
             nudFiyat.Value = secili.Fiyat;
 
-            // Seçilen ürün Yemek mi, Icecek mi?
             if (secili is Yemek)
             {
                 Yemek yemek = (Yemek)secili;
@@ -142,8 +134,6 @@ namespace RestoranOtomasyon
             IcerikListesiniYenile();
         }
 
-        // ===== İçerik ekle / sil =====
-
         private void btnIcerikEkle_Click(object sender, EventArgs e)
         {
             if (cmbIcerik.SelectedItem == null)
@@ -175,8 +165,6 @@ namespace RestoranOtomasyon
             yeniIcerikler.RemoveAt(lstIcerikler.SelectedIndex);
             IcerikListesiniYenile();
         }
-
-        // ===== Ürünü kaydet / temizle / sil =====
 
         private void btnUrunKaydet_Click(object sender, EventArgs e)
         {
@@ -238,7 +226,6 @@ namespace RestoranOtomasyon
                     yeni.IcerikEkle(i);
                 }
 
-                // Aynı isimde ürün varsa (büyük küçük harf fark etmez) eskisini çıkar
                 for (int i = 0; i < Veri.MenuOgeleri.Count; i++)
                 {
                     if (Veri.MenuOgeleri[i].Ad.ToLower() == yeni.Ad.ToLower())
@@ -250,6 +237,7 @@ namespace RestoranOtomasyon
 
                 Veri.MenuOgeleri.Add(yeni);
                 MenuListesiniGuncelle();
+                VeritabaninaKaydet();
                 FormuTemizle();
                 MessageBox.Show("Ürün kaydedildi.");
             }
@@ -258,6 +246,7 @@ namespace RestoranOtomasyon
                 MessageBox.Show("Bir hata oluştu: " + ex.Message);
             }
         }
+
         private void btnTemizle_Click(object sender, EventArgs e)
         {
             FormuTemizle();
@@ -282,10 +271,9 @@ namespace RestoranOtomasyon
 
             Veri.MenuOgeleri.Remove(secili);
             MenuListesiniGuncelle();
+            VeritabaninaKaydet();
             FormuTemizle();
         }
-
-        // ===== Yeni içerik tanımlama =====
 
         private void btnIcerikOlustur_Click(object sender, EventArgs e)
         {
@@ -297,7 +285,6 @@ namespace RestoranOtomasyon
                 return;
             }
 
-            // Bu isimde içerik zaten var mı?
             Icerik bulunan = null;
 
             foreach (Icerik mevcut in Veri.Icerikler)
@@ -310,7 +297,6 @@ namespace RestoranOtomasyon
 
             if (bulunan == null)
             {
-                // Yoksa yeni içerik oluştur
                 Icerik yeni = new Icerik(icerikAdi);
 
                 foreach (Alerjen a in clbAlerjenler.CheckedItems)
@@ -323,7 +309,6 @@ namespace RestoranOtomasyon
             }
             else
             {
-                // Varsa alerjenlerini işaretlenenlerle değiştir (düzeltme)
                 bulunan.AlerjenleriTemizle();
 
                 foreach (Alerjen a in clbAlerjenler.CheckedItems)
@@ -337,6 +322,7 @@ namespace RestoranOtomasyon
             IcerikKutusunuDoldur();
             IcerikListesiniYenile();
             MenuListesiniGuncelle();
+            VeritabaninaKaydet();
 
             txtIcerikAdi.Clear();
 
@@ -349,7 +335,18 @@ namespace RestoranOtomasyon
         private void btnAnaMenu_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
 
+        private void VeritabaninaKaydet()
+        {
+            try
+            {
+                Veritabani.MenuKaydet();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Veritabanına kaydedilemedi: " + ex.Message);
+            }
         }
     }
 }

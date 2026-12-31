@@ -227,7 +227,6 @@
             btnAta.TabIndex = 5;
             btnAta.Text = "Seçili Ürünü Kişiye Ata";
             btnAta.UseVisualStyleBackColor = false;
-           
             // 
             // cmbKisi
             // 
@@ -320,6 +319,7 @@
             btnOde.TabIndex = 4;
             btnOde.Text = "Ödeme Al";
             btnOde.UseVisualStyleBackColor = false;
+            btnOde.Click += btnOde_Click_1;
             // 
             // rbKart
             // 

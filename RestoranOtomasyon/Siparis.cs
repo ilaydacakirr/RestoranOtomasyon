@@ -16,7 +16,6 @@ namespace RestoranOtomasyon
         private List<SiparisKalem> kalemler = new List<SiparisKalem>();
         private List<KisiHesap> hesaplar = new List<KisiHesap>();
 
-        public List<KisiHesap> Hesaplar { get { return hesaplar; } }
         public int Id
         {
             get { return id; }
@@ -52,6 +51,11 @@ namespace RestoranOtomasyon
             get { return kalemler; }
         }
 
+        public List<KisiHesap> Hesaplar
+        {
+            get { return hesaplar; }
+        }
+
         public Siparis(Masa masa, string garson, int kisiSayisi)
         {
             this.id = 0;
@@ -69,7 +73,6 @@ namespace RestoranOtomasyon
             this.alerjenFiltresi = alerjenFiltresi;
         }
 
-        // Aynı ürün mutfağa gönderilmemişse adedini artırır, yoksa yeni satır açar
         public void KalemEkle(MenuOgesi urun)
         {
             foreach (SiparisKalem k in kalemler)
@@ -106,7 +109,6 @@ namespace RestoranOtomasyon
             return toplam;
         }
 
-        // Verilen alerjeni içeren kaç kalem var?
         public int AlerjenliKalemSayisi(string alerjenAdi)
         {
             int sayi = 0;
@@ -153,7 +155,6 @@ namespace RestoranOtomasyon
             NumaraVeMasaAyarla();
         }
 
-        // Adisyon numarası verir, masayı Dolu yapar
         private void NumaraVeMasaAyarla()
         {
             if (id == 0)
@@ -164,7 +165,6 @@ namespace RestoranOtomasyon
             masa.DurumDegistir(Masa.Dolu);
         }
 
-        // Hesap ödenince (Panel 5) çağrılacak
         public void Kapat()
         {
             kapali = true;

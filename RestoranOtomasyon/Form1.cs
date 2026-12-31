@@ -4,20 +4,25 @@ namespace RestoranOtomasyon
     {
         public Form1()
         {
-            {
-                InitializeComponent();
-                Veri.OrnekVeriYukle();
-                KartlariOlustur();
-                MasaListesiniGuncelle();
-                BugunkuListeyiGuncelle();
-            }
-        }
+            InitializeComponent();
+            Veri.OrnekVeriYukle();
 
+            try
+            {
+                Veritabani.RezervasyonlariYukle();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Veriler yüklenemedi: " + ex.Message);
+            }
+
+            KartlariOlustur();
+            MasaListesiniGuncelle();
+            BugunkuListeyiGuncelle();
+        }
 
         private void KartlariOlustur()
         {
-            flpSalon.Controls.Clear();
-
             flpSalon.Controls.Clear();
 
             foreach (Masa masa in Veri.Masalar)
@@ -51,6 +56,7 @@ namespace RestoranOtomasyon
                 flpSalon.Controls.Add(kart);
             }
         }
+
         private void Kart_Click(object sender, EventArgs e)
         {
             Control tiklanan = (Control)sender;
@@ -60,9 +66,10 @@ namespace RestoranOtomasyon
 
             foreach (Rezervasyon r in Veri.Rezervasyonlar)
             {
-                if (r.Masa == masa && r.IptalEdildi == false)
+                if (r.Masa == masa && r.IptalEdildi == false && r.TarihSaat.Date == dtpTarih.Value.Date)
                 {
                     bilgi = bilgi + "\nRezervasyon: " + r;
+
                     if (r.NotMetni != "")
                     {
                         bilgi = bilgi + "\nNot: " + r.NotMetni;
@@ -85,7 +92,6 @@ namespace RestoranOtomasyon
             etiket.TextAlign = ContentAlignment.MiddleCenter;
             return etiket;
         }
-
 
         private Color DurumRengi(string durum)
         {
@@ -120,8 +126,8 @@ namespace RestoranOtomasyon
             {
                 cmbMasa.SelectedIndex = 0;
             }
-
         }
+
         private void BugunkuListeyiGuncelle()
         {
             lstBugun.Items.Clear();
@@ -134,6 +140,7 @@ namespace RestoranOtomasyon
                 }
             }
         }
+
         private void FormuTemizle()
         {
             txtAdSoyad.Clear();
@@ -142,6 +149,7 @@ namespace RestoranOtomasyon
             nudKisiSayisi.Value = 1;
             MasaListesiniGuncelle();
         }
+
         private void nudKisiSayisi_ValueChanged(object sender, EventArgs e)
         {
             MasaListesiniGuncelle();
@@ -162,6 +170,7 @@ namespace RestoranOtomasyon
                     MessageBox.Show("Telefon 11 haneli olmalıdır.");
                     return;
                 }
+
                 foreach (char harf in txtTelefon.Text)
                 {
                     if (char.IsDigit(harf) == false)
@@ -180,11 +189,13 @@ namespace RestoranOtomasyon
                 Masa masa = (Masa)cmbMasa.SelectedItem;
                 int kisi = (int)nudKisiSayisi.Value;
                 DateTime tarihSaat = dtpTarih.Value.Date + dtpSaat.Value.TimeOfDay;
+
                 if (tarihSaat < DateTime.Now)
                 {
                     MessageBox.Show("Geçmiş bir saate rezervasyon yapılamaz.");
                     return;
                 }
+
                 Rezervasyon yeni = new Rezervasyon(txtAdSoyad.Text, txtTelefon.Text, tarihSaat, kisi, masa, txtNot.Text);
 
                 foreach (Rezervasyon mevcut in Veri.Rezervasyonlar)
@@ -196,6 +207,7 @@ namespace RestoranOtomasyon
                     }
                 }
 
+                Veritabani.RezervasyonEkle(yeni);
                 Veri.Rezervasyonlar.Add(yeni);
                 BugunkuListeyiGuncelle();
                 FormuTemizle();
@@ -214,33 +226,44 @@ namespace RestoranOtomasyon
 
         private void tmrDurum_Tick(object sender, EventArgs e)
         {
+            foreach (Rezervasyon r in Veri.Rezervasyonlar)
             {
-                foreach (Rezervasyon r in Veri.Rezervasyonlar)
+                if (r.IptalEdildi == false && r.TarihSaat.Date == DateTime.Today)
                 {
-                    if (r.IptalEdildi == false && r.TarihSaat.Date == DateTime.Today)
-                    {
-                        DateTime acilis = r.TarihSaat.AddMinutes(-30);
-                        DateTime dusme = r.TarihSaat.AddMinutes(15);
+                    DateTime acilis = r.TarihSaat.AddMinutes(-30);
+                    DateTime dusme = r.TarihSaat.AddMinutes(15);
 
-                        if (DateTime.Now >= dusme)
+                    if (DateTime.Now >= dusme)
+                    {
+                        if (r.Masa.Durum == Masa.Rezerve)
                         {
-                            if (r.Masa.Durum == Masa.Rezerve)
-                            {
-                                r.Masa.DurumDegistir(Masa.Bos);
-                            }
-                            r.Iptal();
+                            r.Masa.DurumDegistir(Masa.Bos);
                         }
-                        else if (DateTime.Now >= acilis && r.Masa.Durum == Masa.Bos)
+
+                        try
                         {
-                            r.Masa.DurumDegistir(Masa.Rezerve);
+                            Veritabani.RezervasyonIptal(r);
+                            r.Iptal();
+
+                            
+                        }
+                        catch (Exception ex)
+                        {
+                            MessageBox.Show("İptal edilemedi: " + ex.Message);
+                            return;
                         }
                     }
+                    else if (DateTime.Now >= acilis && r.Masa.Durum == Masa.Bos)
+                    {
+                        r.Masa.DurumDegistir(Masa.Rezerve);
+                    }
                 }
-
-                KartlariOlustur();
-                BugunkuListeyiGuncelle();
             }
+
+            KartlariOlustur();
+            BugunkuListeyiGuncelle();
         }
+
         private void flpSalon_Paint(object sender, PaintEventArgs e)
         {
         }
@@ -256,7 +279,6 @@ namespace RestoranOtomasyon
             Rezervasyon r = (Rezervasyon)lstBugun.SelectedItem;
             r.Iptal();
 
-            // Masa bu rezervasyon için ayrılmışsa tekrar boşalt
             if (r.Masa.Durum == Masa.Rezerve && DateTime.Now >= r.TarihSaat.AddMinutes(-30))
             {
                 r.Masa.DurumDegistir(Masa.Bos);
@@ -271,6 +293,11 @@ namespace RestoranOtomasyon
         {
             this.Close();
         }
+
+        private void pnlUst_Paint(object sender, PaintEventArgs e)
+        {
+        }
+
+       
     }
 }
-

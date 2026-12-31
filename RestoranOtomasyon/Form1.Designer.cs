@@ -81,6 +81,7 @@
             pnlUst.Name = "pnlUst";
             pnlUst.Size = new Size(982, 70);
             pnlUst.TabIndex = 0;
+            pnlUst.Paint += pnlUst_Paint;
             // 
             // btnAnaMenu
             // 

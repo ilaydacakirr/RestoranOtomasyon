@@ -14,11 +14,10 @@ namespace RestoranOtomasyon
 
     public enum KalemDurumu
     {
-        Taslak,        // adisyonda, henüz mutfağa gitmedi
-        Yeni,          // mutfağa gönderildi
+        Bekliyor,
+        Yeni,
         Hazirlaniyor,
         Hazir,
-        ServisEdildi,
-        Iptal
+        ServisEdildi
     }
 }

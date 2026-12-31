@@ -15,6 +15,19 @@ namespace RestoranOtomasyon
             InitializeComponent();
         }
 
+        private void AnaForm_Load(object sender, EventArgs e)
+        {
+            try
+            {
+                Veri.MenuVerisiYukle();
+                Veritabani.MenuYukle();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Menü yüklenemedi: " + ex.Message);
+            }
+        }
+
         private void btnPanel1_Click(object sender, EventArgs e)
         {
             Form1 panel = new Form1();
@@ -31,11 +44,6 @@ namespace RestoranOtomasyon
             this.Show();
         }
 
-        private void AnaForm_Load(object sender, EventArgs e)
-        {
-
-        }
-
         private void btnPanel3_Click(object sender, EventArgs e)
         {
             SiparisForm panel = new SiparisForm();
@@ -50,7 +58,6 @@ namespace RestoranOtomasyon
             this.Hide();
             panel.ShowDialog();
             this.Show();
-
         }
 
         private void btnPanel5_Click(object sender, EventArgs e)
